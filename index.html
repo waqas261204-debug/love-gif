@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(135deg,#ff416c,#ff4b2b);
+    position:relative;
+}
+
+.container{
+    z-index:10;
+    padding:20px;
+    max-width:90%;
+}
+
+h1{
+    color:white;
+    font-size:clamp(2.5rem,8vw,4.5rem);
+    text-shadow:0 0 15px rgba(255,255,255,0.5);
+    animation:pulse 2s infinite;
+}
+
+.message{
+    margin-top:20px;
+    color:white;
+    font-size:clamp(1rem,4vw,1.4rem);
+    line-height:1.7;
+}
+
+.heart{
+    font-size:clamp(4rem,12vw,7rem);
+    animation:float 3s ease-in-out infinite;
+}
+
+button{
+    margin-top:30px;
+    padding:14px 30px;
+    border:none;
+    border-radius:50px;
+    background:white;
+    color:#ff416c;
+    font-size:1rem;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow:0 5px 15px rgba(0,0,0,0.25);
+}
+
+button:hover{
+    transform:scale(1.08);
+}
+
+.love-text{
+    margin-top:20px;
+    color:#fff;
+    font-size:1.4rem;
+    opacity:0;
+    transition:0.5s;
+}
+
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+}
+
+.floating-heart{
+    position:absolute;
+    color:white;
+    opacity:0.7;
+    animation:rise linear infinite;
+}
+
+@keyframes pulse{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.08);}
+}
+
+@keyframes float{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-15px);}
+}
+
+@keyframes rise{
+    from{
+        transform:translateY(100vh);
+        opacity:0;
+    }
+    to{
+        transform:translateY(-120px);
+        opacity:1;
+    }
+}
+</style>
+</head>
+<body>
+
+<canvas id="confetti"></canvas>
+
+<div class="container">
+    <div class="heart">❤️</div>
+
+    <h1>For My Love</h1>
+
+    <p class="message">
+        Every moment with you is a beautiful memory.
+        You are my happiness, my peace, and my favorite person.
+        Thank you for filling my life with love and endless smiles. ❤️✨
+    </p>
+
+    <button onclick="showLove()">
+        💖 Click Here 💖
+    </button>
+
+    <div class="love-text" id="loveText">
+        I Love You Forever ❤️
+    </div>
+</div>
+
+<script>
+// Show Love Message
+function showLove(){
+    document.getElementById("loveText").style.opacity="1";
+    createBurst();
+}
+
+// Floating Hearts
+function createHeart(){
+    const heart=document.createElement("div");
+    heart.classList.add("floating-heart");
+    heart.innerHTML="❤";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(Math.random()*25+15)+"px";
+    heart.style.animationDuration=(Math.random()*5+5)+"s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },10000);
+}
+
+setInterval(createHeart,400);
+
+// Confetti Animation
+const canvas=document.getElementById("confetti");
+const ctx=canvas.getContext("2d");
+
+function resizeCanvas(){
+    canvas.width=window.innerWidth;
+    canvas.height=window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener("resize",resizeCanvas);
+
+const particles=[];
+const colors=[
+    "#ff4d6d",
+    "#ff85a1",
+    "#ffffff",
+    "#ffd6e0",
+    "#ffb3c6"
+];
+
+function createBurst(){
+    for(let i=0;i<120;i++){
+        particles.push({
+            x:canvas.width/2,
+            y:canvas.height/2,
+            size:Math.random()*6+2,
+            color:colors[Math.floor(Math.random()*colors.length)],
+            speedX:(Math.random()-0.5)*10,
+            speedY:(Math.random()-0.5)*10,
+            life:100
+        });
+    }
+}
+
+function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    for(let i=particles.length-1;i>=0;i--){
+        let p=particles[i];
+
+        ctx.fillStyle=p.color;
+        ctx.fillRect(p.x,p.y,p.size,p.size);
+
+        p.x+=p.speedX;
+        p.y+=p.speedY;
+        p.life--;
+
+        if(p.life<=0){
+            particles.splice(i,1);
+        }
+    }
+
+    requestAnimationFrame(animate);
+}
+
+createBurst();
+animate();
+</script>
+
+</body>
+</html>
